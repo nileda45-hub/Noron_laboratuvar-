@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>Nöron Laboratuvarı | İnteraktif Biyoloji</title>
+<style>
+:root{--navy:#10243a;--ink:#182b40;--muted:#64748b;--paper:#f4f7fb;--white:#fff;--teal:#0f9d9a;--gold:#efa947;--line:#dce5ef;--purple:#8064c8;--shadow:0 16px 45px rgba(19,43,69,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:radial-gradient(circle at 85% 15%,#28516a 0,transparent 35%),var(--navy);color:white;padding:30px 22px 38px}
+nav,.wrap{max-width:1080px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;letter-spacing:.04em}.tag{font-size:12px;color:#c7d9e8;border:1px solid #587087;border-radius:99px;padding:6px 10px}
+.hero{max-width:1080px;margin:42px auto 0}.eyebrow{color:#7de0d2;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;max-width:700px;margin:12px 0}.hero p{color:#d0dce7;max-width:650px;margin:15px 0 0}
+main{max-width:1080px;margin:-18px auto 60px;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-head h2{margin:0;font-size:21px}.hint{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap}.tab,.part-btn,.action{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:650;color:var(--ink);cursor:pointer;transition:.15s}.tab:hover,.part-btn:hover,.action:hover{border-color:var(--teal);transform:translateY(-1px)}.tab.active,.part-btn.active{background:#e5f7f5;border-color:var(--teal);color:#087875}
+.model-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;align-items:stretch}.visual{background:linear-gradient(145deg,#f5fbfc,#f2f5fb);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:380px;display:flex;flex-direction:column}.visual-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:750;padding:5px 8px 0}.visual svg{width:100%;height:330px;max-height:55vw;min-height:260px}
+.axon{stroke:#25a9b5;stroke-width:9;fill:none;stroke-linecap:round}.myelin{stroke:#9edce2;stroke-width:14;fill:none;stroke-linecap:round;stroke-dasharray:16 9}.branch{stroke:#e7a34f;stroke-width:3;fill:none;stroke-linecap:round}.soma{fill:#f4a13f;stroke:#bd702b;stroke-width:2}.nucleus{fill:#bd5948}
+.hot{cursor:pointer;outline:none}.hot circle{fill:white;stroke:#263d52;stroke-width:1.6}.hot text{font-size:11px;font-weight:800;fill:#183047;pointer-events:none}.hot.selected circle,.hot:focus circle{stroke:#087f80;stroke-width:4;fill:#dff8f3}
+.details{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;display:flex;flex-direction:column}.number{width:35px;height:35px;display:grid;place-items:center;background:#e5f7f5;color:#087875;border-radius:11px;font-weight:800}.details h3{margin:12px 0 8px;font-size:23px}.details p{margin:0;color:#40536a}.location{margin-top:auto;padding-top:22px;color:#64748b;font-size:13px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.part-btn{font-size:13px;padding:9px 12px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.flow span{padding:8px 11px;background:#f0f5f8;border-radius:9px;font-size:13px;font-weight:700}.flow b{color:var(--teal)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{background:#f6f9fc;border:1px solid var(--line);border-radius:15px;padding:16px}.mini strong{display:block;margin-bottom:5px}.mini p{margin:0;color:#607186;font-size:14px}
+.quiz{background:#f7f9fc;border:1px solid var(--line);border-radius:16px;padding:18px}.answers{display:grid;gap:8px;margin-top:12px}.answers button{text-align:left}.feedback{min-height:25px;margin:12px 0 0;font-weight:700}
+footer{text-align:center;color:#718096;font-size:12px;padding:0 20px 30px}
+@media(max-width:760px){.model-grid{grid-template-columns:1fr}.visual{min-height:320px}.visual svg{height:300px}.info-grid{grid-template-columns:1fr}.panel{padding:16px}.hero{margin-top:30px}main{margin-top:-14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">🧠 NÖRON LABORATUVARI</div><span class="tag">İNTERAKTİF BİYOLOJİ</span></nav>
+<div class="hero"><div class="eyebrow">Keşfet · Dokun · Öğren</div><h1>Sinir hücresini<br>yakından tanı.</h1><p>Motor, duyu ve ara nöronları incele. Çizimdeki numaralara tıklayarak dendrit, akson, hücre gövdesi ve diğer bölümlerin görevlerini öğren.</p></div>
+</header>
+<main>
+<section class="panel">
+ <div class="section-head"><h2>1. Nöron türünü seç</h2><span class="hint">Üç farklı nöron</span></div>
+ <div class="tabs" role="tablist" aria-label="Nöron türleri">
+  <button class="tab active" data-type="motor">🟠 Motor nöron</button><button class="tab" data-type="sensory">🔵 Duyu nöronu</button><button class="tab" data-type="inter">🟣 Ara nöron</button>
+ </div>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>2. Nöronu keşfet</h2><span class="hint">Numaralı işaretlere tıkla</span></div>
+ <div class="model-grid">
+  <div class="visual"><div class="visual-top"><span id="neuronName">Motor nöron</span><span>● Etkileşimli model</span></div><svg viewBox="0 0 340 340" role="img" aria-label="Nöron anatomisi"><g id="drawing"></g><g id="hotspots"></g></svg><div class="hint" style="text-align:center">İşaretlere tıklayarak yapıları seçebilirsin.</div></div>
+  <article class="details" aria-live="polite"><div class="number" id="pnum">01</div><h3 id="ptitle">Dendrit</h3><p id="pdesc">Dendritler, diğer hücrelerden gelen sinyalleri alan kısa ve dallanmış uzantılardır.</p><div class="location" id="ploc">📍 Konum: Hücre gövdesinin çevresindeki dallanmalar.</div></article>
+ </div>
+ <div class="parts" id="parts"><button class="part-btn active" data-part="dendrite">1 · Dendrit</button><button class="part-btn" data-part="soma">2 · Hücre gövdesi</button><button class="part-btn" data-part="axon">3 · Akson</button><button class="part-btn" data-part="terminal">4 · Akson ucu</button><button class="part-btn" data-part="myelin">5 · Miyelin</button></div>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>3. Sinyalin izlediği yol</h2><span class="hint">Temel akış şeması</span></div>
+ <div class="flow"><span>Dendrit</span><b>→</b><span>Hücre gövdesi</span><b>→</b><span>Akson</span><b>→</b><span>Akson ucu</span></div>
+ <p class="hint">Bu şema temel sinyal akışını gösterir. Gerçek sinir hücrelerinde bağlantılar ve sinyal işleme daha karmaşık olabilir.</p>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>4. Kısaca öğren</h2></div>
+ <div class="info-grid"><div class="mini"><strong>Dendrit</strong><p>Diğer hücrelerden gelen sinyalleri alır.</p></div><div class="mini"><strong>Akson</strong><p>Elektriksel sinyali hücre gövdesinden uzağa iletir.</p></div><div class="mini"><strong>Akson ucu</strong><p>Sinapslarda kimyasal habercilerin salınmasını sağlar.</p></div></div>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>5. Bilgini test et</h2><span class="hint">Mini bilgi yarışması</span></div>
+ <div class="quiz"><div id="question" style="font-weight:750">Aksonun temel görevi nedir?</div><div class="answers" id="answers"><button class="part-btn" data-answer="0">Sinyali diğer hücrelere taşımak</button><button class="part-btn" data-answer="1">Sinyali almak</button><button class="part-btn" data-answer="2">Çekirdeği korumak</button></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="action" id="nextq" hidden>Sonraki soru →</button></div>
+</section>
+</main>
+<footer>Bu sayfa eğitim amaçlı hazırlanmış etkileşimli bir şemadır. Çizimler temsili olup hücrelerin gerçek boyutlarını göstermez.</footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const data={
+dendrite:{title:'Dendrit',desc:'Dendritler, diğer hücrelerden gelen sinyalleri alan kısa ve dallanmış uzantılardır. Nöronun ağaç dalları gibi görünen bölümleridir.',loc:'Hücre gövdesinin çevresindeki dallanmalar.'},
+soma:{title:'Hücre gövdesi (Soma)',desc:'Nöronun ana bölümüdür. Çekirdeği ve hücrenin yaşamsal faaliyetlerini yürüten yapıları içerir. Gelen sinyaller burada bütünleştirilir.',loc:'Nöronun çekirdeğini taşıyan geniş bölgesi.'},
+axon:{title:'Akson',desc:'Hücre gövdesinden çıkan, elektriksel sinyali nöronun diğer ucuna doğru ileten uzun uzantıdır.',loc:'Hücre gövdesinden akson uçlarına kadar uzanan uzun lif.'},
+terminal:{title:'Akson ucu',desc:'Aksonun en sonunda bulunan dallanmış uç bölgelerdir. Sinapslarda nörotransmitter adı verilen kimyasal habercilerin salınmasını sağlar.',loc:'Aksonun en uçtaki küçük dallanmaları.'},
+myelin:{title:'Miyelin kılıf',desc:'Bazı aksonların çevresini saran yalıtıcı tabakadır. Sinir impulsunun daha hızlı iletilmesine yardımcı olur. Miyelin parçaları arasında Ranvier boğumları bulunur.',loc:'Akson boyunca aralıklı biçimde bulunan açık renkli kılıf.'}
+};
+const layouts={
+motor:{name:'Motor nöron',svg:`<path class="branch" d="M170 105 Q130 75 108 35 M170 105 Q150 55 153 25 M170 105 Q194 58 216 35 M170 105 Q220 90 242 67 M170 105 Q125 95 90 85 M170 105 Q185 45 184 22 M170 105 Q220 110 248 115 M170 105 Q128 125 94 135"/><circle class="soma" cx="170" cy="105" r="28"/><circle class="nucleus" cx="170" cy="105" r="10"/><path class="axon" d="M170 133 Q174 180 169 220 T172 290"/><path class="myelin" d="M170 150 L171 178 M169 193 L170 217 M170 235 L171 259 M171 276 L172 287"/><path class="branch" d="M172 290 Q145 304 130 325 M172 290 Q165 315 164 329 M172 290 Q195 304 208 327 M172 290 Q214 295 230 312"/>`,points:{dendrite:[104,65],soma:[170,105],axon:[170,208],terminal:[211,322],myelin:[170,169]}},
+sensory:{name:'Duyu nöronu',svg:`<path class="branch" d="M171 65 Q144 37 130 20 M171 65 Q168 34 173 15 M171 65 Q198 34 216 18 M171 65 Q220 54 239 35"/><path class="axon" d="M171 65 L171 120 L171 185 L171 275"/><path class="myelin" d="M171 83 L171 108 M171 127 L171 151 M171 167 L171 190 M171 207 L171 233 M171 248 L171 270"/><path class="branch" d="M171 275 Q143 295 130 321 M171 275 Q169 301 170 329 M171 275 Q198 297 215 322"/><path class="axon" d="M171 120 Q141 118 112 113"/><circle class="soma" cx="91" cy="111" r="19"/><circle class="nucleus" cx="91" cy="111" r="7"/>`,points:{dendrite:[216,27],soma:[91,111],axon:[171,208],terminal:[211,319],myelin:[171,150]}},
+inter:{name:'Ara nöron (İnternöron)',svg:`<path class="branch" d="M170 130 Q135 95 112 65 M170 130 Q148 82 149 45 M170 130 Q194 84 216 54 M170 130 Q220 110 240 91 M170 130 Q125 130 96 113"/><circle class="soma" cx="170" cy="130" r="27"/><circle class="nucleus" cx="170" cy="130" r="9"/><path class="axon" d="M170 157 Q163 195 170 235 T171 285"/><path class="myelin" d="M169 175 L168 197 M169 211 L170 233 M170 248 L171 267"/><path class="branch" d="M171 285 Q146 303 128 327 M171 285 Q168 309 168 329 M171 285 Q196 306 216 327 M171 285 Q222 291 239 309"/>`,points:{dendrite:[112,65],soma:[170,130],axon:[170,230],terminal:[215,325],myelin:[169,222]}}
+};
+let type='motor',part='dendrite';
+function render(){const l=layouts[type];$('#neuronName').textContent=l.name;$('#drawing').innerHTML=l.svg;$('#hotspots').innerHTML=Object.entries(l.points).map(([k,p],i)=>`<g class="hot ${k===part?'selected':''}" data-part="${k}" tabindex="0" role="button" aria-label="${data[k].title}" transform="translate(${p[0]},${p[1]})"><circle r="12"/><text text-anchor="middle" dominant-baseline="central">${i+1}</text></g>`).join('');document.querySelectorAll('.hot').forEach(el=>{el.addEventListener('click',()=>choose(el.dataset.part));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(el.dataset.part)}})})}
+function choose(k){part=k;const d=data[k];$('#pnum').textContent=String(Object.keys(data).indexOf(k)+1).padStart(2,'0');$('#ptitle').textContent=d.title;$('#pdesc').textContent=d.desc;$('#ploc').textContent='📍 Konum: '+d.loc;document.querySelectorAll('.part-btn[data-part]').forEach(b=>b.classList.toggle('active',b.dataset.part===k));render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));choose('dendrite')}));
+document.querySelectorAll('.part-btn[data-part]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.part)));
+render();choose('dendrite');
+const qs=[['Aksonun temel görevi nedir?',['Sinyali diğer hücrelere taşımak','Sinyali almak','Çekirdeği korumak'],0],['Dendritlerin temel görevi nedir?',['Enerji üretmek','Diğer hücrelerden sinyal almak','Miyelin üretmek'],1],['Miyelin kılıf ne işe yarar?',['Sinyal iletimini hızlandırmaya yardımcı olur','Çekirdeği oluşturur','Dendritleri uzatır'],0],['Akson uçları nerede bulunur?',['Hücre gövdesinin içinde','Dendritlerin ortasında','Aksonun en sonunda'],2],['Hücre gövdesinin diğer adı nedir?',['Sinaps','Soma','Miyelin'],1]];let qi=0;
+function showQ(){const q=qs[qi];$('#question').textContent=(qi+1)+'. '+q[0];$('#answers').innerHTML=q[1].map((a,i)=>`<button class="part-btn" data-answer="${i}">${a}</button>`).join('');$('#feedback').textContent='';$('#nextq').hidden=true;document.querySelectorAll('#answers button').forEach(b=>b.addEventListener('click',()=>{if($('#feedback').textContent)return;$('#feedback').textContent=Number(b.dataset.answer)===q[2]?'✓ Harika! Doğru cevap.':'↻ Doğru cevap: '+q[1][q[2]];$('#nextq').hidden=false}))}
+$('#nextq').addEventListener('click',()=>{qi=(qi+1)%qs.length;showQ()});showQ();
+})();
+</script>
+</body></html>
